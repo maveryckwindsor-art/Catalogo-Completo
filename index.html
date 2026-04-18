@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Kronos Catálogo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top, #0b1f17, #000);
+    color: #eaeaea;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background: radial-gradient(circle at center, rgba(0,255,136,0.12), transparent 60%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,255,136,0.15), transparent);
+    animation: pulse 6s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.9); opacity: 0.4; }
+    50% { transform: scale(1.2); opacity: 0.2; }
+    100% { transform: scale(0.9); opacity: 0.4; }
+}
+
+.logo {
+    width: 120px;
+    height: 120px;
+    border: 2px solid #00ff88;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 52px;
+    color: #00ff88;
+    font-family: 'Playfair Display', serif;
+
+    box-shadow: 0 0 25px rgba(0,255,136,0.4);
+    transition: 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(0,255,136,0.7);
+}
+
+h1 {
+    margin-top: 25px;
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    letter-spacing: 3px;
+}
+
+.slogan {
+    margin-top: 10px;
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+.btn {
+    margin-top: 30px;
+    padding: 12px 24px;
+    border: 1px solid #00ff88;
+    color: #00ff88;
+    background: transparent;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #00ff88;
+    color: black;
+}
+
+/* CATÁLOGO */
+.catalogo {
+    padding: 60px 30px;
+}
+
+.catalogo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+}
+
+.filtros {
+    margin: 30px 0;
+}
+
+.filtros button {
+    margin: 5px;
+    padding: 10px 18px;
+    border: 1px solid rgba(0,255,136,0.3);
+    background: transparent;
+    color: #00ff88;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filtros button:hover {
+    background: #00ff88;
+    color: black;
+}
+
+/* GRID */
+.livros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* CARD */
+.livro {
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(0,255,136,0.15);
+    backdrop-filter: blur(6px);
+
+    transition: 0.3s;
+}
+
+.livro:hover {
+    transform: translateY(-5px);
+    border-color: #00ff88;
+}
+
+.livro h3 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+}
+
+.preco {
+    color: #00ff88;
+    font-weight: bold;
+}
+
+/* TAG */
+.tag {
+    display: inline-block;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.novo {
+    background: rgba(0,255,136,0.1);
+    color: #00ff88;
+}
+
+.usado {
+    background: rgba(255,200,0,0.1);
+    color: #ffcc00;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="logo">K</div>
+    <h1>Kronos</h1>
+    <div class="slogan">Livros que atravessam o tempo</div>
+    <a href="#catalogo" class="btn">Ver Catálogo ↓</a>
+</section>
+
+<section class="catalogo" id="catalogo">
+    <h2>Catálogo Atual</h2>
+
+    <div class="filtros">
+        <button onclick="filtrar('todos')">Todos</button>
+        <button onclick="filtrar('novo')">Novos</button>
+        <button onclick="filtrar('usado')">Usados</button>
+        <button onclick="filtrar('manga')">Mangá</button>
+        <button onclick="filtrar('hq')">HQ</button>
+        <button onclick="filtrar('ficcao')">Ficção</button>
+    </div>
+
+    <div class="livros">
+
+        <div class="livro manga novo">
+            <div class="tag novo">NOVO</div>
+            <h3>Berserk Vol. 2 (Edição de Luxo)</h3>
+            <p>Mangá</p>
+            <p class="preco">R$ 40,00</p>
+        </div>
+
+        <div class="livro hq novo">
+            <div class="tag novo">NOVO</div>
+            <h3>Batman: Piada Mortal</h3>
+            <p>HQ</p>
+            <p class="preco">R$ 34,90</p>
+        </div>
+
+        <div class="livro ficcao usado">
+            <div class="tag usado">USADO</div>
+            <h3>Valis + Pôster (Sublinhado)</h3>
+            <p>Ficção Científica</p>
+            <p class="preco">R$ 35,00</p>
+        </div>
+
+        <div class="livro ficcao usado">
+            <div class="tag usado">USADO</div>
+            <h3>Fúria Vermelha (Sublinhado)</h3>
+            <p>Ficção</p>
+            <p class="preco">R$ 40,00</p>
+        </div>
+
+        <div class="livro ficcao usado">
+            <div class="tag usado">USADO</div>
+            <h3>Filho Dourado (Sublinhado)</h3>
+            <p>Ficção</p>
+            <p class="preco">R$ 40,00</p>
+        </div>
+
+        <div class="livro ficcao usado">
+            <div class="tag usado">USADO</div>
+            <h3>Admirável Mundo Novo</h3>
+            <p>Clássico</p>
+            <p class="preco">R$ 35,00</p>
+        </div>
+
+        <div class="livro ficcao usado">
+            <div class="tag usado">USADO</div>
+            <h3>O Conto da Aia</h3>
+            <p>Distopia</p>
+            <p class="preco">R$ 35,00</p>
+        </div>
+
+        <div class="livro ficcao usado">
+            <div class="tag usado">USADO</div>
+            <h3>O Morro dos Ventos Uivantes (Sublinhado)</h3>
+            <p>Clássico</p>
+            <p class="preco">R$ 18,00</p>
+        </div>
+
+        <div class="livro ficcao usado">
+            <div class="tag usado">USADO</div>
+            <h3>1984 + Marca-páginas</h3>
+            <p>Distopia</p>
+            <p class="preco">R$ 18,00</p>
+        </div>
+
+    </div>
+</section>
+
+<script>
+function filtrar(categoria) {
+    let livros = document.querySelectorAll('.livro');
+
+    livros.forEach(livro => {
+        if (categoria === 'todos') {
+            livro.classList.remove('hidden');
+        } else {
+            livro.classList.toggle('hidden', !livro.classList.contains(categoria));
+        }
+    });
+}
+</script>
+
+</body>
+</html>
